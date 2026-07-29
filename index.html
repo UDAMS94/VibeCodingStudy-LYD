@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Now Playing | Netflix Style</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Netflix+Sans:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="header__inner">
+      <h1 class="logo">NETFLIX</h1>
+      <nav class="nav">
+        <span class="nav__item nav__item--active">현재 상영작</span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero__overlay"></div>
+      <div class="hero__content">
+        <p class="hero__label">지금 극장에서</p>
+        <h2 class="hero__title" id="hero-title">로딩 중...</h2>
+        <p class="hero__overview" id="hero-overview"></p>
+      </div>
+    </section>
+
+    <section class="movies">
+      <h2 class="movies__heading">현재 상영 중인 영화</h2>
+      <div class="movies__grid" id="movies-grid">
+        <div class="loading">영화를 불러오는 중...</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Powered by TMDB API</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
