@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TODO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient--1"></div>
+  <div class="ambient ambient--2"></div>
+  <div class="ambient ambient--3"></div>
+
+  <div class="app">
+    <header class="header">
+      <h1 class="header__title">TODO</h1>
+      <p class="header__subtitle" id="greeting">오늘도 빛나는 하루 ✨</p>
+      <div class="stats">
+        <div class="stat">
+          <span class="stat__num" id="stat-total">0</span>
+          <span class="stat__label">전체</span>
+        </div>
+        <div class="stat stat--divider"></div>
+        <div class="stat">
+          <span class="stat__num" id="stat-done">0</span>
+          <span class="stat__label">완료</span>
+        </div>
+        <div class="stat stat--divider"></div>
+        <div class="stat">
+          <span class="stat__num" id="stat-left">0</span>
+          <span class="stat__label">남은 일</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <form class="add-form" id="add-form">
+        <div class="add-form__inner">
+          <input
+            type="text"
+            id="todo-input"
+            class="add-form__input"
+            placeholder="오늘의 할 일을 적어보세요..."
+            maxlength="120"
+            autocomplete="off"
+          >
+          <button type="submit" class="add-form__btn" aria-label="할 일 추가">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </button>
+        </div>
+        <p class="status-message" id="status-message" hidden role="status"></p>
+      </form>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">전체</button>
+        <button class="filter-btn" data-filter="active">진행 중</button>
+        <button class="filter-btn" data-filter="done">완료</button>
+      </div>
+
+      <ul class="todo-list" id="todo-list"></ul>
+
+      <div class="empty-state" id="empty-state">
+        <div class="empty-state__icon">🌙</div>
+        <p class="empty-state__title">아직 할 일이 없어요</p>
+        <p class="empty-state__desc">위에 적어서 나만의 리스트를 만들어보세요</p>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <button class="footer__clear" id="clear-done" hidden>완료된 항목 지우기</button>
+    </footer>
+  </div>
+
+  <!-- Edit Modal -->
+  <div class="modal-overlay" id="modal-overlay" hidden>
+    <div class="modal" role="dialog" aria-labelledby="modal-title" aria-modal="true">
+      <h2 class="modal__title" id="modal-title">할 일 수정</h2>
+      <form id="edit-form">
+        <input type="hidden" id="edit-id">
+        <label class="modal__label" for="edit-text">내용</label>
+        <input type="text" id="edit-text" class="modal__input" maxlength="120" required>
+        <div class="modal__actions">
+          <button type="button" class="btn btn--ghost" id="modal-cancel">취소</button>
+          <button type="submit" class="btn btn--primary">저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
