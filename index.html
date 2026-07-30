@@ -3,101 +3,43 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GRAFIK — 그래픽 디자이너</title>
+  <title>Now Playing | Netflix Style</title>
+  <link rel="stylesheet" href="styles.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Netflix+Sans:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
-  <!-- Header -->
   <header class="header">
-    <nav class="nav">
-      <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <ul class="nav-left">
-        <li><a href="#home">HOME</a></li>
-        <li><a href="#about">ABOUT</a></li>
-        <li><a href="#services">SERVICES</a></li>
-        <li><a href="#portfolio">PORTFOLIO</a></li>
-      </ul>
-
-      <a href="#home" class="logo">
-        <span class="logo-gold">GRAF</span><span class="logo-i logo-gold">I<span class="logo-dot"></span></span><span class="logo-black">K</span>
-      </a>
-
-      <ul class="nav-right">
-        <li><a href="#skills">SKILLS</a></li>
-        <li><a href="#awards">AWARDS</a></li>
-        <li><a href="#contact" class="btn-outline nav-cta">GET STARTED</a></li>
-      </ul>
-    </nav>
-
-    <!-- Mobile menu -->
-    <div class="mobile-menu" aria-hidden="true">
-      <ul>
-        <li><a href="#home">HOME</a></li>
-        <li><a href="#about">ABOUT</a></li>
-        <li><a href="#services">SERVICES</a></li>
-        <li><a href="#portfolio">PORTFOLIO</a></li>
-        <li><a href="#skills">SKILLS</a></li>
-        <li><a href="#awards">AWARDS</a></li>
-        <li><a href="#contact" class="btn-outline">GET STARTED</a></li>
-      </ul>
+    <div class="header__inner">
+      <h1 class="logo">NETFLIX</h1>
+      <nav class="nav">
+        <span class="nav__item nav__item--active">현재 상영작</span>
+      </nav>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <main id="home" class="hero">
-    <div class="hero-content">
-      <div class="hero-text">
-        <div class="deco-lines" aria-hidden="true">
-          <span></span><span></span><span></span><span></span>
-        </div>
-
-        <p class="greeting">— 안녕하세요</p>
-
-        <h1 class="headline">
-          저는 <span class="accent">이유담</span> 입니다.
-        </h1>
-        <h2 class="subheadline">7월 28일 과제로 만들었습니다.</h2>
-
-        <p class="description">
-          참고로 옆의 프로필 사진은 제 모습이 아닙니다. 그리고 모바일까지 같이 디자인 하는 것이 생각보다 복병이네요. F12의 위력에 감탄했습니다. 
-        </p>
-
-        <div class="hero-buttons">
-          <a href="#contact" class="btn-primary">이야기해 봅시다</a>
-          <a href="#about" class="btn-secondary">더 알아보기</a>
-        </div>
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero__overlay"></div>
+      <div class="hero__content">
+        <p class="hero__label">지금 극장에서</p>
+        <h2 class="hero__title" id="hero-title">로딩 중...</h2>
+        <p class="hero__overview" id="hero-overview"></p>
       </div>
+    </section>
 
-      <div class="hero-visual">
-        <div class="hero-shape">
-          <div class="shape-bg" aria-hidden="true"></div>
-          <div class="shape-pattern" aria-hidden="true">
-            <svg viewBox="0 0 400 400" class="pattern-svg">
-              <circle cx="200" cy="200" r="120" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
-              <circle cx="200" cy="200" r="80" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
-              <circle cx="200" cy="200" r="40" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
-              <line x1="200" y1="80" x2="200" y2="320" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
-              <line x1="80" y1="200" x2="320" y2="200" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
-            </svg>
-          </div>
-          <img
-            src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&h=800&fit=crop&crop=face"
-            alt="그래픽 디자이너 프로필 사진"
-            class="hero-portrait"
-            loading="eager"
-          >
-        </div>
+    <section class="movies">
+      <h2 class="movies__heading">현재 상영 중인 영화</h2>
+      <div class="movies__grid" id="movies-grid">
+        <div class="loading">영화를 불러오는 중...</div>
       </div>
-    </div>
+    </section>
   </main>
+
+  <footer class="footer">
+    <p>Powered by TMDB API</p>
+  </footer>
 
   <script src="script.js"></script>
 </body>
